@@ -1,0 +1,6 @@
+# Only the encrypted docs/ folder belongs in this repo.
+index.src.html
+support.js
+*.dc.html
+uploads/
+node_modules/
