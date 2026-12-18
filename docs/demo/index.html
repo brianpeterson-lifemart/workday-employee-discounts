@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Employee Discounts in Workday: demo</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3f6f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1f2a2e}
+form{background:#fff;border:1px solid #dde4e5;border-radius:24px;padding:36px 32px;width:340px;max-width:calc(100vw - 48px);box-sizing:border-box;text-align:center}
+h1{font-size:22px;font-weight:500;margin:0 0 6px}p{margin:0 0 20px;font-size:14px;color:#4a5b5f}
+input{width:100%;height:44px;box-sizing:border-box;border:1px solid #9fb4b7;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit}
+input:focus{outline:2px solid #0b6e75;outline-offset:1px}
+button{margin-top:14px;width:100%;height:44px;border:0;border-radius:22px;background:#0b6e75;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}#err{min-height:20px;margin-top:12px;font-size:13px;color:#a23b3b}
+#v{display:none;width:100%;max-width:1200px;padding:24px;box-sizing:border-box}#v h2{font-size:20px;font-weight:500;margin:0 0 14px}#v video{width:100%;border-radius:12px;background:#000}
+body.on{background:#fff;align-items:flex-start}body.on form{display:none}body.on #v{display:block;margin:0 auto}
+</style></head><body>
+<form id="f"><h1>Enter password</h1><p>This demo is private.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Password" autofocus>
+<button id="go" type="submit">Open</button><div id="err" role="alert"></div></form>
+<div id="v"><h2>Employee Discounts in Workday: demo</h2><video id="vid" controls playsinline></video></div>
+<script>
+var D={s:"Qq99vNO1xrN/MGRykU2+1A==",i:"RUgG5rRpbJ8bKZ5g",n:600000};
+function u(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();var btn=document.getElementById('go'),err=document.getElementById('err');
+  btn.disabled=true;err.textContent='';btn.textContent='Checking...';
+  try{
+    var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value.toLowerCase().replace(/\s+/g,'')),'PBKDF2',false,['deriveKey']);
+    var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    btn.textContent='Loading video...';
+    var r=await fetch('video.bin');var buf=await r.arrayBuffer();
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},k,buf);
+    var v=document.getElementById('vid');v.src=URL.createObjectURL(new Blob([pt],{type:'video/mp4'}));
+    document.body.className='on';
+  }catch(x){err.textContent='That password did not work.';btn.disabled=false;btn.textContent='Open'}
+});
+</script></body></html>
